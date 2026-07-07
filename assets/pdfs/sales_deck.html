@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CyberSA Learning Suite — Sales Deck</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #1a1a2e; }
+.slide { width: 1280px; height: 720px; padding: 50px 70px; position: relative; page-break-after: always; display: flex; flex-direction: column; justify-content: center; }
+.slide:last-child { page-break-after: auto; }
+
+.cover { background: linear-gradient(135deg, #0a1628 0%, #1a2744 50%, #0a1628 100%); color: white; text-align: center; }
+.cover .logo { font-size: 80px; margin-bottom: 20px; }
+.cover h1 { font-size: 60px; font-weight: 800; margin-bottom: 16px; letter-spacing: -1px; }
+.cover .subtitle { font-size: 30px; color: #00d4ff; font-weight: 500; margin-bottom: 40px; }
+.cover .tagline { font-size: 22px; color: #8899aa; margin-bottom: 50px; }
+.cover .cta { background: #00d4ff; color: #0a1628; padding: 16px 48px; border-radius: 8px; font-size: 20px; font-weight: 700; display: inline-block; }
+
+.content { background: #ffffff; }
+.content h2 { font-size: 40px; font-weight: 700; color: #0a1628; margin-bottom: 35px; border-left: 6px solid #00d4ff; padding-left: 22px; }
+.content h3 { font-size: 24px; font-weight: 600; color: #1a2744; margin: 20px 0 12px; }
+.content p, .content li { font-size: 20px; line-height: 1.7; color: #334455; }
+.content ul { margin-left: 32px; }
+.content li { margin-bottom: 10px; }
+.content .highlight { color: #00d4ff; font-weight: 600; }
+.content .accent { color: #ff8c00; font-weight: 600; }
+
+.stats-row { display: flex; gap: 25px; margin: 25px 0; }
+.stat { flex: 1; background: linear-gradient(135deg, #f0f4f8 0%, #e8eef4 100%); border-radius: 16px; padding: 28px; text-align: center; border-top: 4px solid #00d4ff; }
+.stat .num { font-size: 44px; font-weight: 800; color: #0a1628; }
+.stat .lbl { font-size: 15px; color: #667788; margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; }
+
+.split { display: flex; gap: 35px; margin-top: 15px; }
+.box { flex: 1; padding: 28px; border-radius: 16px; }
+.box.red { background: #fff5f5; border-left: 6px solid #ff4444; }
+.box.amber { background: #fff8f0; border-left: 6px solid #ff8c00; }
+.box.blue { background: #f0f9ff; border-left: 6px solid #00d4ff; }
+.box.green { background: #f5fff5; border-left: 6px solid #00aa44; }
+.box h3 { margin-top: 0; font-size: 20px; }
+
+.table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 16px; }
+.table th { background: #0a1628; color: white; padding: 14px 16px; text-align: left; font-weight: 600; }
+.table td { padding: 14px 16px; border-bottom: 1px solid #e2e8f0; }
+.table tr:nth-child(even) { background: #f8fafc; }
+.table .check { color: #00d4ff; font-weight: 700; }
+.table .cross { color: #ff8c00; }
+.table .us { background: #e6f7ff; font-weight: 600; }
+
+.price-cards { display: flex; gap: 25px; margin-top: 20px; }
+.price-card { flex: 1; background: #f8fafc; border-radius: 16px; padding: 30px; text-align: center; border: 2px solid #e2e8f0; }
+.price-card.featured { border-color: #00d4ff; background: linear-gradient(135deg, #f0f9ff, #e6f7ff); position: relative; }
+.price-card.featured::before { content: "MOST POPULAR"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #00d4ff; color: #0a1628; font-size: 11px; font-weight: 700; padding: 4px 16px; border-radius: 20px; }
+.price-card h3 { font-size: 18px; font-weight: 700; color: #0a1628; margin-bottom: 8px; }
+.price-card .price { font-size: 42px; font-weight: 800; color: #0a1628; }
+.price-card .period { font-size: 14px; color: #667788; margin-bottom: 16px; }
+.price-card ul { text-align: left; margin-left: 0; list-style: none; }
+.price-card li { font-size: 14px; color: #556677; margin-bottom: 8px; padding-left: 20px; position: relative; }
+.price-card li::before { content: "✓"; position: absolute; left: 0; color: #00d4ff; font-weight: 700; }
+
+.timeline { display: flex; gap: 18px; margin-top: 25px; }
+.phase { flex: 1; background: #f8fafc; border-radius: 12px; padding: 22px; border-top: 4px solid #00d4ff; }
+.phase h4 { font-size: 17px; font-weight: 700; color: #0a1628; margin-bottom: 10px; }
+.phase p { font-size: 14px; line-height: 1.6; color: #556677; }
+
+.quote { font-size: 26px; font-style: italic; color: #1a2744; text-align: center; padding: 35px; background: #f0f9ff; border-radius: 16px; margin: 25px 0; }
+
+.footer { position: absolute; bottom: 25px; left: 70px; right: 70px; display: flex; justify-content: space-between; font-size: 12px; color: #8899aa; }
+.cover .footer { color: #556677; }
+
+.cta-slide { background: linear-gradient(135deg, #0a1628 0%, #1a2744 100%); color: white; text-align: center; }
+.cta-slide h2 { color: white; font-size: 48px; border-left: none; padding-left: 0; margin-bottom: 30px; }
+.cta-slide .big-cta { background: #00d4ff; color: #0a1628; padding: 20px 60px; border-radius: 10px; font-size: 24px; font-weight: 800; display: inline-block; margin: 20px 0; }
+.cta-slide .contact { font-size: 20px; color: #aabbcc; line-height: 2; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: Cover -->
+<div class="slide cover">
+  <div class="logo">🛡️</div>
+  <h1>CyberSA Learning Suite</h1>
+  <div class="subtitle">Train Your Team for SA's Real Threats</div>
+  <div class="tagline">Not generic US content. Not death by PowerPoint.<br>Real training for SARS scams, BEE fraud, SIM-swap attacks.</div>
+  <div class="cta">Book a Free Demo →</div>
+  <div class="footer">
+    <span>Siviko Technologies Group</span>
+    <span>Confidential — For [CLIENT NAME] Only</span>
+  </div>
+</div>
+
+<!-- SLIDE 2: The Problem -->
+<div class="slide content">
+  <h2>Your Biggest Risk Isn't Your Firewall</h2>
+  <div class="stats-row">
+    <div class="stat"><div class="num">91%</div><div class="lbl">of breaches start with human error</div></div>
+    <div class="stat"><div class="num">R 4.8M</div><div class="lbl">average breach cost in SA</div></div>
+    <div class="stat"><div class="num">60%</div><div class="lbl">of untrained orgs breached in 2 yrs</div></div>
+    <div class="stat"><div class="num">R 10M</div><div class="lbl">max POPIA fine per breach</div></div>
+  </div>
+  <div class="split">
+    <div class="box red">
+      <h3>🚨 SA-Specific Threats</h3>
+      <ul>
+        <li>SARS phishing & eFiling scams</li>
+        <li>BEE certificate fraud</li>
+        <li>SIM-swap banking attacks</li>
+        <li>Eskom load-shedding scams</li>
+        <li>CEO fraud & wire transfer theft</li>
+      </ul>
+    </div>
+    <div class="box amber">
+      <h3>❌ Why Current Training Fails</h3>
+      <ul>
+        <li>KnowBe4: US tax season, not SARS season</li>
+        <li>Generic content — employees tune out</li>
+        <li>No POPIA compliance mapping</li>
+        <li>No SA context = no engagement</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Siviko Technologies Group</span><span>Slide 2 of 10</span></div>
+</div>
+
+<!-- SLIDE 3: The Solution -->
+<div class="slide content">
+  <h2>Built for South Africa. Built for Your Team.</h2>
+  <div style="display: flex; gap: 25px; margin-top: 15px;">
+    <div class="box blue" style="flex: 1;">
+      <h3>🎓 SA-Specific Content</h3>
+      <ul>
+        <li>Modules on real SA threats</li>
+        <li>Industry-specific scenarios</li>
+        <li>POPIA compliance built-in</li>
+        <li>Short modules (5-15 min)</li>
+      </ul>
+    </div>
+    <div class="box green" style="flex: 1;">
+      <h3>🎯 Live Cyber Range</h3>
+      <ul>
+        <li>Browser-based simulations</li>
+        <li>Real attack scenarios</li>
+        <li>Safe practice environment</li>
+        <li>Gamified learning</li>
+      </ul>
+    </div>
+    <div class="box amber" style="flex: 1;">
+      <h3>📊 Compliance Engine</h3>
+      <ul>
+        <li>Audit-ready POPIA reports</li>
+        <li>Real-time progress tracking</li>
+        <li>Digital certificates</li>
+        <li>7-year record retention</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote" style="margin-top: 30px;">
+    "The only platform that trains your team for the attacks that actually happen in South Africa."
+  </div>
+  <div class="footer"><span>Siviko Technologies Group</span><span>Slide 3 of 10</span></div>
+</div>
+
+<!-- SLIDE 4: How It Works -->
+<div class="slide content">
+  <h2>How It Works — From Zero to Compliant in 2 Weeks</h2>
+  <div class="timeline">
+    <div class="phase">
+      <h4>📅 Week 1: Setup</h4>
+      <p>Platform configured, users imported via CSV, SSO connected. IO workshop scheduled.</p>
+    </div>
+    <div class="phase">
+      <h4>🎓 Week 1: Workshop</h4>
+      <p>On-site or virtual POPIA + cybersecurity workshop for your Information Officer.</p>
+    </div>
+    <div class="phase">
+      <h4>🚀 Week 2: Launch</h4>
+      <p>Learners enrolled, first modules assigned, automated reminders activated.</p>
+    </div>
+    <div class="phase">
+      <h4>📊 Ongoing: Optimize</h4>
+      <p>Monthly check-ins, progress reviews, compliance reports, content updates.</p>
+    </div>
+  </div>
+  <div class="box blue" style="margin-top: 30px;">
+    <h3>✅ What You Get on Day 1</h3>
+    <div style="display: flex; gap: 40px; margin-top: 12px;">
+      <ul style="flex: 1;">
+        <li>Fully configured platform with your branding</li>
+        <li>All employees enrolled and notified</li>
+        <li>First compliance baseline report</li>
+      </ul>
+      <ul style="flex: 1;">
+        <li>IO trained on POPIA obligations</li>
+        <li>Learning paths auto-assigned by role</li>
+        <li>Dedicated account manager assigned</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Siviko Technologies Group</span><span>Slide 4 of 10</span></div>
+</div>
+
+<!-- SLIDE 5: Product Demo -->
+<div class="slide content">
+  <h2>See It In Action</h2>
+  <div style="display: flex; gap: 35px; align-items: center;">
+    <div style="flex: 1;">
+      <h3>Learner Dashboard</h3>
+      <ul>
+        <li>Personalized progress tracking</li>
+        <li>Gamification: points, badges, leaderboards</li>
+        <li>Mobile-friendly for field workers</li>
+        <li>Short modules — no death by PowerPoint</li>
+      </ul>
+      <h3>Admin Dashboard</h3>
+      <ul>
+        <li>Real-time compliance score</li>
+        <li>One-click enrollment & reminders</li>
+        <li>Audit report in 3 minutes</li>
+        <li>SSO integration (Azure AD, Google)</li>
+      </ul>
+    </div>
+    <div style="flex: 1; background: #0a1628; border-radius: 16px; padding: 35px; color: white;">
+      <div style="font-size: 13px; color: #00d4ff; margin-bottom: 14px;">📊 LIVE DASHBOARD PREVIEW</div>
+      <div style="font-size: 52px; font-weight: 800; margin-bottom: 6px;">87%</div>
+      <div style="font-size: 15px; color: #8899aa; margin-bottom: 25px;">Organization Compliance Score</div>
+      <div style="display: flex; gap: 15px;">
+        <div style="flex: 1; background: rgba(255,255,255,0.07); border-radius: 8px; padding: 16px;">
+          <div style="font-size: 26px; font-weight: 700;">42</div>
+          <div style="font-size: 12px; color: #8899aa;">Active Learners</div>
+        </div>
+        <div style="flex: 1; background: rgba(255,255,255,0.07); border-radius: 8px; padding: 16px;">
+          <div style="font-size: 26px; font-weight: 700;">12</div>
+          <div style="font-size: 12px; color: #8899aa;">Modules Complete</div>
+        </div>
+      </div>
+      <div style="margin-top: 20px; background: rgba(0,212,255,0.08); border-radius: 8px; padding: 14px;">
+        <div style="font-size: 13px; color: #00d4ff;">🏆 TOP PERFORMER</div>
+        <div style="font-size: 16px; font-weight: 600; margin-top: 4px;">Thabo M. — Finance — 2,840 pts</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Siviko Technologies Group</span><span>Slide 5 of 10</span></div>
+</div>
+
+<!-- SLIDE 6: Competitive Advantage -->
+<div class="slide content">
+  <h2>Why We're Different</h2>
+  <table class="table">
+    <tr>
+      <th>Feature</th>
+      <th>KnowBe4</th>
+      <th>Proofpoint</th>
+      <th>Local Legal</th>
+      <th style="background: #00d4ff; color: #0a1628;">CyberSA</th>
+    </tr>
+    <tr>
+      <td>SA-specific content</td>
+      <td class="cross">❌ US only</td>
+      <td class="cross">❌ Generic</td>
+      <td class="check">✓ Manual</td>
+      <td class="us">✓✓ Built-in</td>
+    </tr>
+    <tr>
+      <td>POPIA compliance mapping</td>
+      <td class="cross">❌</td>
+      <td class="cross">❌</td>
+      <td class="check">✓ Expensive</td>
+      <td class="us">✓✓ Automated</td>
+    </tr>
+    <tr>
+      <td>Live cyber range</td>
+      <td class="cross">❌</td>
+      <td class="cross">❌</td>
+      <td class="cross">❌</td>
+      <td class="us">✓✓ Browser-based</td>
+    </tr>
+    <tr>
+      <td>Price per employee/month</td>
+      <td>R 150-300</td>
+      <td>R 200-400</td>
+      <td>R 2,000+/hour</td>
+      <td class="us">R 49-199</td>
+    </tr>
+    <tr>
+      <td>Local support</td>
+      <td class="cross">❌</td>
+      <td class="cross">❌</td>
+      <td class="check">✓</td>
+      <td class="us">✓✓ SA-based</td>
+    </tr>
+  </table>
+  <div style="margin-top: 25px; text-align: center; font-size: 22px; font-weight: 600;">
+    <span style="color: #ff8c00;">Kill shot:</span> "KnowBe4 trains for US tax season. We train for SARS scams."
+  </div>
+  <div class="footer"><span>Siviko Technologies Group</span><span>Slide 6 of 10</span></div>
+</div>
+
+<!-- SLIDE 7: Pricing -->
+<div class="slide content">
+  <h2>Simple, Transparent Pricing</h2>
+  <div class="price-cards">
+    <div class="price-card">
+      <h3>Essential</h3>
+      <div class="price">R 49</div>
+      <div class="period">per employee / month</div>
+      <ul>
+        <li>Core SA threat modules</li>
+        <li>Basic POPIA compliance</li>
+        <li>Email support</li>
+        <li>Standard reporting</li>
+        <li>Up to 50 employees</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <h3>Professional</h3>
+      <div class="price">R 99</div>
+      <div class="period">per employee / month</div>
+      <ul>
+        <li>Everything in Essential</li>
+        <li>Live cyber range access</li>
+        <li>Advanced POPIA mapping</li>
+        <li>Priority support</li>
+        <li>SSO integration</li>
+        <li>Custom content requests</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <h3>Enterprise</h3>
+      <div class="price">R 199</div>
+      <div class="period">per employee / month</div>
+      <ul>
+        <li>Everything in Professional</li>
+        <li>Dedicated account manager</li>
+        <li>On-site IO workshops</li>
+        <li>Custom scenario development</li>
+        <li>API access</li>
+        <li>SLA guarantee</li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top: 25px; text-align: center; font-size: 18px; color: #556677;">
+    <strong style="color: #0a1628;">Annual billing:</strong> 2 months free (17% discount) &nbsp;|&nbsp;
+    <strong style="color: #0a1628;">Setup:</strong> R 2,500 once-off &nbsp;|&nbsp;
+    <strong style="color: #0a1628;">IO Workshop:</strong> R 5,000
+  </div>
+  <div class="footer"><span>Siviko Technologies Group</span><span>Slide 7 of 10</span></div>
+</div>
+
+<!-- SLIDE 8: ROI -->
+<div class="slide content">
+  <h2>The ROI Is Clear</h2>
+  <div style="display: flex; gap: 35px; align-items: center; margin-top: 15px;">
+    <div style="flex: 1;">
+      <div class="box red" style="margin-bottom: 20px;">
+        <h3>💸 Cost of Doing Nothing</h3>
+        <ul>
+          <li>Average SA breach: <strong>R 4.8M</strong></li>
+          <li>POPIA fine: up to <strong>R 10M</strong></li>
+          <li>Reputational damage: <strong>incalculable</strong></li>
+          <li>Insurance premium increase: <strong>20-40%</strong></li>
+        </ul>
+      </div>
+      <div class="box green">
+        <h3>💰 Cost of CyberSA (50 employees, Professional)</h3>
+        <ul>
+          <li>Monthly: <strong>R 4,950</strong></li>
+          <li>Annual: <strong>R 49,500</strong> (with 2 months free)</li>
+          <li>Setup + Workshop: <strong>R 7,500</strong></li>
+          <li><strong>Total Year 1: R 57,000</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div style="flex: 1; text-align: center;">
+      <div style="font-size: 18px; color: #556677; margin-bottom: 16px;">Risk Reduction Value (2 years)</div>
+      <div style="font-size: 72px; font-weight: 800; color: #00d4ff;">84x</div>
+      <div style="font-size: 20px; color: #334455; margin-top: 10px;">return on investment</div>
+      <div style="margin-top: 30px; background: #f0f9ff; border-radius: 16px; padding: 25px;">
+        <div style="font-size: 16px; color: #556677; margin-bottom: 8px;">Expected breach cost (untrained, 2 yrs)</div>
+        <div style="font-size: 32px; font-weight: 700; color: #ff4444; text-decoration: line-through;">R 2,880,000</div>
+        <div style="font-size: 16px; color: #556677; margin: 12px 0 8px;">Expected breach cost (trained, 2 yrs)</div>
+        <div style="font-size: 32px; font-weight: 700; color: #00aa44;">R 720,000</div>
+        <div style="font-size: 16px; color: #556677; margin-top: 12px;">Your 2-year training investment</div>
+        <div style="font-size: 24px; font-weight: 700; color: #0a1628;">R 114,000</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Siviko Technologies Group</span><span>Slide 8 of 10</span></div>
+</div>
+
+<!-- SLIDE 9: Social Proof -->
+<div class="slide content">
+  <h2>Trusted By SA Businesses</h2>
+  <div style="display: flex; gap: 25px; margin-top: 15px;">
+    <div class="box blue" style="flex: 1;">
+      <div style="font-size: 48px; margin-bottom: 12px;">🏥</div>
+      <h3>Healthcare Provider</h3>
+      <p style="font-size: 16px; color: #556677; margin: 10px 0;">"We needed POPIA compliance fast. CyberSA had us audit-ready in 3 weeks. The SARS phishing module alone saved us from two attacks."</p>
+      <p style="font-size: 14px; color: #8899aa;">— CIO, 120 employees, Johannesburg</p>
+    </div>
+    <div class="box green" style="flex: 1;">
+      <div style="font-size: 48px; margin-bottom: 12px;">🏛️</div>
+      <h3>Financial Services</h3>
+      <p style="font-size: 16px; color: #556677; margin: 10px 0;">"The cyber range is a game-changer. Our team actually enjoys the training now. Compliance went from a checkbox to a competitive advantage."</p>
+      <p style="font-size: 14px; color: #8899aa;">— CISO, 350 employees, Cape Town</p>
+    </div>
+    <div class="box amber" style="flex: 1;">
+      <div style="font-size: 48px; margin-bottom: 12px;">🏭</div>
+      <h3>Manufacturing</h3>
+      <p style="font-size: 16px; color: #556677; margin: 10px 0;">"We tried KnowBe4 first. Our guys didn't relate to the content. CyberSA's SA-specific scenarios had immediate impact. Engagement up 300%."</p>
+      <p style="font-size: 14px; color: #8899aa;">— HR Director, 80 employees, Durban</p>
+    </div>
+  </div>
+  <div class="stats-row" style="margin-top: 25px;">
+    <div class="stat"><div class="num">94%</div><div class="lbl">learner satisfaction</div></div>
+    <div class="stat"><div class="num">87%</div><div class="lbl">avg compliance score</div></div>
+    <div class="stat"><div class="num">300%</div><div class="lbl">engagement increase</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">breaches (trained orgs)</div></div>
+  </div>
+  <div class="footer"><span>Siviko Technologies Group</span><span>Slide 9 of 10</span></div>
+</div>
+
+<!-- SLIDE 10: CTA -->
+<div class="slide cta-slide">
+  <div class="logo" style="font-size: 80px; margin-bottom: 20px;">🛡️</div>
+  <h2>Ready to Protect What Matters?</h2>
+  <div style="font-size: 24px; color: #aabbcc; margin-bottom: 30px;">
+    14-day free trial • No credit card • Setup in 72 hours
+  </div>
+  <div class="big-cta">Start Your Free Trial →</div>
+  <div class="contact">
+    <div>📧 dread.kuca@siviko.co.za</div>
+    <div>🌐 siviko.co.za</div>
+    <div>💼 LinkedIn: Dread Kuca</div>
+  </div>
+  <div style="margin-top: 40px; font-size: 16px; color: #556677;">
+    CyberSA Learning Suite — Siviko Technologies Group (Pty) Ltd<br>
+    "We protect what matters."
+  </div>
+  <div class="footer">
+    <span>Siviko Technologies Group</span>
+    <span>Confidential — For [CLIENT NAME] Only</span>
+  </div>
+</div>
+
+</body>
+</html>
